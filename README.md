@@ -1,0 +1,38 @@
+# Sistema experto para el diagnóstico de averías en PC
+
+Proyecto final de **Programación Declarativa** (MATCOM, Universidad de La Habana).
+
+La idea es hacer en SWI-Prolog un sistema experto basado en reglas que, a partir de
+lo que el usuario cuenta del equipo (si enciende, si hay imagen, si suena, etc.),
+deduzca cuál es la avería más probable, explique por qué llegó a esa conclusión y
+recomiende una solución.
+
+## Cómo funciona (resumen)
+
+- La **base de conocimiento** tiene los síntomas, las averías y sus soluciones.
+- El **motor de inferencia** usa encadenamiento hacia atrás: prueba cada avería
+  en orden y va comprobando sus síntomas (resolución SLD + backtracking).
+- La ausencia de un síntoma se modela con **negación como fallo** (`\+`).
+- Las respuestas se guardan en una **memoria de trabajo** dinámica para no repetir
+  ninguna pregunta.
+
+## Estructura
+
+```
+src/
+  base_conocimiento.pl   síntomas, averías y soluciones
+```
+
+(se irán añadiendo el resto de módulos)
+
+## Requisitos
+
+- [SWI-Prolog](https://www.swi-prolog.org/) 9 o superior.
+
+## Estado
+
+En desarrollo.
+
+## Autor
+
+Manuel Enrique Cardoso Martínez

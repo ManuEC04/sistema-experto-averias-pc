@@ -1,0 +1,10 @@
+# archivos que genera swipl / editores
+*.qlf
+*.swp
+*~
+.vscode/
+.idea/
+
+# cosas de windows
+Thumbs.db
+desktop.ini
