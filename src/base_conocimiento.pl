@@ -46,3 +46,53 @@ pregunta(ventanas_emergentes,
 % sintoma(S): S es un síntoma conocido por el sistema.
 % Lo saco de pregunta/2 para no tener la lista repetida en dos sitios.
 sintoma(S) :- pregunta(S, _).
+
+
+% ---------------------------------------------------------------------
+%  AVERÍAS
+%  averia(Id, ListaDeLiterales)
+%
+%  Una avería se diagnostica cuando se cumplen TODOS sus literales.
+%  Un literal es un síntoma s (tiene que estar) o no(s) (no tiene que
+%  estar).
+%
+%  Ojo con el orden:
+%   - el de las cláusulas es la prioridad: si se cumplen dos averías
+%     gana la que esté primero.
+%   - el de cada lista es el orden en que se hacen las preguntas, por
+%     eso van primero los síntomas más generales (enciende, imagen).
+% ---------------------------------------------------------------------
+
+% no enciende
+averia(cable_desconectado,   [no(enciende), no(cable_conectado)]).
+averia(fuente_alimentacion,  [no(enciende), cable_conectado]).
+
+% enciende pero no da imagen
+averia(memoria_ram,          [enciende, no(imagen), pitidos]).
+averia(monitor,              [enciende, no(imagen), no(pitidos),
+                              monitor_luz_apagada]).
+averia(tarjeta_grafica,      [enciende, no(imagen), no(pitidos),
+                              no(monitor_luz_apagada)]).
+
+% enciende y da imagen, pero algo va mal
+averia(disco_duro,           [enciende, imagen, mensaje_sin_disco]).
+averia(sistema_operativo,    [enciende, imagen, pantalla_azul]).
+averia(sobrecalentamiento,   [enciende, imagen, se_apaga_solo,
+                              ventiladores_ruidosos]).
+averia(malware,              [enciende, imagen, lento,
+                              ventanas_emergentes]).
+averia(poca_memoria,         [enciende, imagen, lento,
+                              no(ventanas_emergentes)]).
+
+
+% nombre(Averia, Texto): nombre que se le enseña al usuario.
+nombre(cable_desconectado,   'Cable de corriente desconectado').
+nombre(fuente_alimentacion,  'Fallo de la fuente de alimentación').
+nombre(memoria_ram,          'Fallo de la memoria RAM').
+nombre(monitor,              'Monitor apagado o averiado').
+nombre(tarjeta_grafica,      'Fallo de la tarjeta gráfica').
+nombre(disco_duro,           'Fallo del disco duro').
+nombre(sistema_operativo,    'Sistema operativo dañado').
+nombre(sobrecalentamiento,   'Sobrecalentamiento').
+nombre(malware,              'Infección por malware').
+nombre(poca_memoria,         'Memoria RAM insuficiente').
