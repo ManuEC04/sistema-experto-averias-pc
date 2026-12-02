@@ -96,3 +96,34 @@ nombre(sistema_operativo,    'Sistema operativo dañado').
 nombre(sobrecalentamiento,   'Sobrecalentamiento').
 nombre(malware,              'Infección por malware').
 nombre(poca_memoria,         'Memoria RAM insuficiente').
+
+
+% ---------------------------------------------------------------------
+%  SOLUCIONES
+%  solucion(Averia, Texto)
+%
+%  Es la función ρ de la propuesta: a cada avería le toca una sola
+%  solución. Son primeras cosas que puede probar el usuario, no
+%  sustituyen a un técnico.
+% ---------------------------------------------------------------------
+
+solucion(cable_desconectado,
+         'Conecta bien el cable a la PC y al enchufe, y prueba con otro enchufe.').
+solucion(fuente_alimentacion,
+         'Prueba con otro cable y, si sigue igual, cambia la fuente. No la abras, puede dar corriente aunque esté desconectada.').
+solucion(memoria_ram,
+         'Quita los módulos de RAM, límpialos y vuelve a colocarlos.').
+solucion(monitor,
+         'Revisa el cable de corriente y el botón de encendido del monitor. Si no prende, prueba con otro monitor.').
+solucion(tarjeta_grafica,
+         'Revisa el cable de video y vuelve a colocar la tarjeta gráfica. Si la placa tiene video integrado, prueba con esa salida.').
+solucion(disco_duro,
+         'Revisa los cables del disco y el orden de arranque en la BIOS. Si no lo detecta, hay que cambiar el disco.').
+solucion(sistema_operativo,
+         'Apunta el código del error, arranca en modo seguro y repara el sistema. Si no se arregla, guarda tus datos y reinstálalo.').
+solucion(sobrecalentamiento,
+         'Apaga la PC, limpia el polvo de los ventiladores y cambia la pasta térmica del procesador.').
+solucion(malware,
+         'Desconecta la PC de internet, pasa un antivirus actualizado y desinstala los programas que no conozcas.').
+solucion(poca_memoria,
+         'Cierra los programas que no uses, quita los que arrancan con el sistema y, si puedes, amplía la RAM.').
