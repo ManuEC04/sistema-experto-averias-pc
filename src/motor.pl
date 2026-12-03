@@ -9,6 +9,29 @@
 % =====================================================================
 
 
+% diagnosticar: hace una consulta completa, desde cero.
+% TODO: falta explicar por qué se llegó a esa avería.
+diagnosticar :-
+    limpiar_memoria,
+    (   diagnostico(A)
+    ->  nombre(A, Nombre),
+        solucion(A, Solucion),
+        format('~nDIAGNÓSTICO: ~w~n', [Nombre]),
+        format('Solución recomendada: ~w~n', [Solucion])
+    ;   format('~nCon esos síntomas no encuentro ninguna avería conocida.~n')
+    ).
+
+
+% diagnostico(A): A es una avería que explica el caso actual.
+% averia/2 va dando las hipótesis en orden. Si falla algún literal,
+% el backtracking vuelve aquí y prueba con la siguiente avería.
+% diagnosticar solo usa la primera solución (por el ->), que es la de
+% más prioridad.
+diagnostico(A) :-
+    averia(A, Literales),
+    todos_se_cumplen(Literales).
+
+
 % todos_se_cumplen(Literales): se cumplen todos los de la lista.
 % Se para en el primero que falle, así no se pregunta de más.
 todos_se_cumplen([]).
