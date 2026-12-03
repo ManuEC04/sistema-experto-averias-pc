@@ -4,7 +4,8 @@
 %  Motor de inferencia (encadenamiento hacia atrás).
 %
 %  No sabe nada de computadoras, solo comprueba listas de literales.
-%  Necesita cargados base_conocimiento.pl y memoria_trabajo.pl.
+%  Necesita cargados base_conocimiento.pl, memoria_trabajo.pl e
+%  interfaz.pl (de ahí sale preguntar/2).
 % =====================================================================
 
 
@@ -37,12 +38,3 @@ se_cumple(S) :-
     preguntar(S, R),
     guardar_respuesta(S, R),
     R == si.
-
-
-% preguntar(S, R): le hace al usuario la pregunta del síntoma S.
-% TODO: por ahora lee con read/1 (hay que escribir si. o no. con el
-% punto) y no comprueba que la respuesta sea válida.
-preguntar(S, R) :-
-    pregunta(S, Texto),
-    format('~w (si./no.) ', [Texto]),
-    read(R).

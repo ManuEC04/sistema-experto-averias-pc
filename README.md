@@ -23,6 +23,7 @@ src/
   base_conocimiento.pl   síntomas, averías y soluciones
   memoria_trabajo.pl     respuestas del usuario en la consulta actual
   motor.pl               comprueba los literales de cada avería
+  interfaz.pl            preguntas de sí o no por consola
 ```
 
 (se irán añadiendo el resto de módulos)
