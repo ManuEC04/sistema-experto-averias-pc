@@ -20,10 +20,11 @@ recomiende una solución.
 
 ```
 src/
+  main.pl                programa principal, carga los demás
   base_conocimiento.pl   síntomas, averías y soluciones
   memoria_trabajo.pl     respuestas del usuario en la consulta actual
   motor.pl               comprueba los literales de cada avería
-  interfaz.pl            preguntas de sí o no por consola
+  interfaz.pl            menú y preguntas de sí o no por consola
 ```
 
 (se irán añadiendo el resto de módulos)
@@ -31,6 +32,24 @@ src/
 ## Requisitos
 
 - [SWI-Prolog](https://www.swi-prolog.org/) 9 o superior.
+
+## Cómo ejecutarlo
+
+Desde la carpeta del proyecto:
+
+```
+swipl src/main.pl
+```
+
+Se abre un menú. Para diagnosticar se elige la opción 1 y se responde a cada pregunta
+con sí o no (también valen `s` y `n`).
+
+Para hacer consultas a mano sin abrir el menú:
+
+```
+swipl -l src/main.pl
+?- averia(A, L), member(pitidos, L).
+```
 
 ## Estado
 
