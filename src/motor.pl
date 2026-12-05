@@ -15,7 +15,7 @@ diagnosticar :-
     limpiar_memoria,
     (   diagnostico(A)
     ->  explicar(A)
-    ;   format('~nCon esos síntomas no encuentro ninguna avería conocida.~n')
+    ;   explicar_sin_diagnostico
     ).
 
 
