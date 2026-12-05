@@ -25,6 +25,7 @@ src/
   memoria_trabajo.pl     respuestas del usuario en la consulta actual
   motor.pl               comprueba los literales de cada avería
   interfaz.pl            menú y preguntas de sí o no por consola
+  explicacion.pl         explica por qué se llegó al diagnóstico
 ```
 
 (se irán añadiendo el resto de módulos)

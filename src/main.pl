@@ -12,6 +12,7 @@
 :- ensure_loaded(base_conocimiento).
 :- ensure_loaded(memoria_trabajo).
 :- ensure_loaded(interfaz).
+:- ensure_loaded(explicacion).
 :- ensure_loaded(motor).
 
 :- initialization(menu, main).

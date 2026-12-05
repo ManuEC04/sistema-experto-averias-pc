@@ -4,20 +4,17 @@
 %  Motor de inferencia (encadenamiento hacia atrás).
 %
 %  No sabe nada de computadoras, solo comprueba listas de literales.
-%  Necesita cargados base_conocimiento.pl, memoria_trabajo.pl e
-%  interfaz.pl (de ahí sale preguntar/2).
+%  Necesita cargados base_conocimiento.pl, memoria_trabajo.pl,
+%  interfaz.pl (de ahí sale preguntar/2) y explicacion.pl.
 % =====================================================================
 
 
-% diagnosticar: hace una consulta completa, desde cero.
-% TODO: falta explicar por qué se llegó a esa avería.
+% diagnosticar: hace una consulta completa, desde cero, y explica el
+% resultado (eso ya lo hace explicacion.pl).
 diagnosticar :-
     limpiar_memoria,
     (   diagnostico(A)
-    ->  nombre(A, Nombre),
-        solucion(A, Solucion),
-        format('~nDIAGNÓSTICO: ~w~n', [Nombre]),
-        format('Solución recomendada: ~w~n', [Solucion])
+    ->  explicar(A)
     ;   format('~nCon esos síntomas no encuentro ninguna avería conocida.~n')
     ).
 
