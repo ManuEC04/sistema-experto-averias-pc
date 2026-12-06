@@ -55,6 +55,7 @@ Para hacer consultas a mano sin abrir el menú:
 ```
 swipl -l src/main.pl
 ?- averia(A, L), member(pitidos, L).
+?- diagnostico_con([enciende, pitidos], A).   % diagnóstico sin preguntas
 ```
 
 ## Estado
