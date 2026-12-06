@@ -15,8 +15,10 @@
 %  basta con añadir una línea aquí.
 % ---------------------------------------------------------------------
 
-opcion("1", 'Diagnosticar una avería', diagnosticar).
-opcion("0", 'Salir',                   salir).
+opcion("1", 'Diagnosticar una avería',                diagnosticar).
+opcion("2", 'Ver las averías que conoce el sistema',  listar_averias).
+opcion("3", 'Ver qué averías indica un síntoma',      consultar_sintoma).
+opcion("0", 'Salir',                                  salir).
 
 
 % menu: enseña las opciones, ejecuta la elegida y vuelve a empezar

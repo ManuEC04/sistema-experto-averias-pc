@@ -14,5 +14,6 @@
 :- ensure_loaded(interfaz).
 :- ensure_loaded(explicacion).
 :- ensure_loaded(motor).
+:- ensure_loaded(consultas).
 
 :- initialization(menu, main).

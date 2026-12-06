@@ -26,6 +26,7 @@ src/
   motor.pl               comprueba los literales de cada avería
   interfaz.pl            menú y preguntas de sí o no por consola
   explicacion.pl         explica por qué se llegó al diagnóstico
+  consultas.pl           consultas sobre la base (listar averías, buscar por síntoma)
 ```
 
 (se irán añadiendo el resto de módulos)
@@ -42,8 +43,12 @@ Desde la carpeta del proyecto:
 swipl src/main.pl
 ```
 
-Se abre un menú. Para diagnosticar se elige la opción 1 y se responde a cada pregunta
-con sí o no (también valen `s` y `n`).
+Se abre un menú con estas opciones:
+
+1. **Diagnosticar una avería**: se responde a cada pregunta con sí o no (también valen
+   `s` y `n`) y al final sale la avería, por qué se llegó a ella y la solución.
+2. **Ver las averías que conoce el sistema**, con los síntomas de cada una.
+3. **Ver qué averías indica un síntoma** y cuáles descarta.
 
 Para hacer consultas a mano sin abrir el menú:
 
