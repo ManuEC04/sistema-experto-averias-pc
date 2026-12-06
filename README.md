@@ -50,6 +50,15 @@ Se abre un menú con estas opciones:
    `s` y `n`) y al final sale la avería, por qué se llegó a ella y la solución.
 2. **Ver las averías que conoce el sistema**, con los síntomas de cada una.
 3. **Ver qué averías indica un síntoma** y cuáles descarta.
+4. **Ejecutar las pruebas automáticas**: los 10 casos de la propuesta y las métricas.
+
+## Pruebas
+
+```
+swipl -l src/main.pl
+?- pruebas.     % los 10 casos de la Tabla 1 de la propuesta
+?- metricas.    % métricas de la Tabla 2, también sobre las 2048 combinaciones de síntomas
+```
 
 Para hacer consultas a mano sin abrir el menú:
 

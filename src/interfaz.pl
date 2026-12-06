@@ -18,6 +18,7 @@
 opcion("1", 'Diagnosticar una avería',                diagnosticar).
 opcion("2", 'Ver las averías que conoce el sistema',  listar_averias).
 opcion("3", 'Ver qué averías indica un síntoma',      consultar_sintoma).
+opcion("4", 'Ejecutar las pruebas automáticas',       evaluacion).
 opcion("0", 'Salir',                                  salir).
 
 
