@@ -15,5 +15,6 @@
 :- ensure_loaded(explicacion).
 :- ensure_loaded(motor).
 :- ensure_loaded(consultas).
+:- ensure_loaded(pruebas).
 
 :- initialization(menu, main).

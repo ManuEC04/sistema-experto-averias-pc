@@ -27,6 +27,7 @@ src/
   interfaz.pl            menú y preguntas de sí o no por consola
   explicacion.pl         explica por qué se llegó al diagnóstico
   consultas.pl           consultas sobre la base (listar averías, buscar por síntoma)
+  pruebas.pl             pruebas automáticas con los casos de la propuesta
 ```
 
 (se irán añadiendo el resto de módulos)
