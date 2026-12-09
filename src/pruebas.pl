@@ -26,8 +26,9 @@ caso(9,  [enciende, imagen, lento, ventanas_emergentes],
 caso(10, [enciende, imagen, lento],              poca_memoria).
 
 
-% pruebas: ejecuta todos los casos y dice cuántos dan bien.
+% pruebas: comprueba la base y ejecuta todos los casos.
 pruebas :-
+    comprobar_base,
     format('~nCaso  Esperada              Obtenida              Preguntas~n'),
     findall(Ok, (caso(N, Presentes, Esperada),
                  probar_caso(N, Presentes, Esperada, Ok)), Resultados),
@@ -35,6 +36,37 @@ pruebas :-
     aggregate_all(count, member(si, Resultados), Aciertos),
     Exactitud is Aciertos / Total,
     format('~nAciertos: ~w de ~w (exactitud ~2f)~n', [Aciertos, Total, Exactitud]).
+
+
+% comprobar_base: revisa que la base de conocimiento esté bien escrita.
+% Sirve sobre todo al añadir averías nuevas: un síntoma mal escrito en
+% una lista no daría error, simplemente esa avería nunca saldría.
+comprobar_base :-
+    findall(E, error_base(E), Errores),
+    (   Errores == []
+    ->  writeln('Base de conocimiento: sin errores.')
+    ;   writeln('Errores en la base de conocimiento:'),
+        forall(member(E, Errores), format('  - ~w~n', [E]))
+    ).
+
+% error_base(E): E describe un problema de la base.
+error_base(sintoma_desconocido(A, S)) :-
+    averia(A, Literales),
+    member(L, Literales),
+    sintoma_del_literal(L, S),
+    \+ sintoma(S).
+error_base(sin_nombre(A)) :-
+    averia(A, _), \+ nombre(A, _).
+error_base(sin_solucion(A)) :-
+    averia(A, _), \+ solucion(A, _).
+error_base(averia_repetida(A)) :-
+    averia(A, _),
+    aggregate_all(count, averia(A, _), N), N > 1.
+error_base(sintoma_sin_usar(S)) :-
+    sintoma(S),
+    \+ ( averia(_, Literales),
+         member(L, Literales),
+         sintoma_del_literal(L, S) ).
 
 
 % probar_caso(N, Presentes, Esperada, Ok): ejecuta un caso, imprime su
