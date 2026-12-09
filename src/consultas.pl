@@ -70,6 +70,7 @@ elegir_sintoma(S) :-
     writeln('Elige el número del síntoma:'),
     leer_linea(Linea),
     (   catch(number_string(N, Linea), _, fail),
+        integer(N),                     % que no valga 1.5 ni 1e3
         nth1(N, Sintomas, S1)
     ->  S = S1
     ;   writeln('Ese número no está en la lista.'),

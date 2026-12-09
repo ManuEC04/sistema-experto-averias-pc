@@ -30,9 +30,18 @@ menu :-
     leer_opcion(Meta),
     (   Meta == salir
     ->  writeln('Hasta luego.')
-    ;   ignore(Meta),                   % si la meta falla, el menú sigue
+    ;   ejecutar(Meta),
         menu
     ).
+
+
+% ejecutar(Meta): ejecuta la opción elegida. Si falla o da un error,
+% se avisa y el menú sigue, para que el programa no se cierre por eso.
+ejecutar(Meta) :-
+    catch(ignore(Meta), Error,
+          (   print_message(error, Error),
+              writeln('Ha habido un error, vuelvo al menú.')
+          )).
 
 
 mostrar_menu :-

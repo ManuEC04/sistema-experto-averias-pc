@@ -29,7 +29,10 @@ diagnosticar :-
 % preguntas perezosas incluidas, y al terminar en la memoria de trabajo
 % quedan justo las preguntas que se habrían hecho.
 diagnostico_con(Presentes, A) :-
-    (   member(S, Presentes), \+ sintoma(S)
+    (   \+ is_list(Presentes)
+    ->  writeln('diagnostico_con/2 necesita una lista de síntomas.'),
+        fail
+    ;   member(S, Presentes), \+ sintoma(S)
     ->  format('Síntoma desconocido: ~w~n', [S]),
         fail
     ;   true
